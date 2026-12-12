@@ -3,7 +3,8 @@ package com.github.alexmodguy.mediumcore;
 import com.github.alexmodguy.mediumcore.event.CommonEvents;
 import com.github.alexmodguy.mediumcore.packet.SyncMediumcoreGameRuleMessage;
 import com.mojang.logging.LogUtils;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -11,7 +12,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.slf4j.Logger;
 import org.apache.commons.lang3.tuple.Pair;
@@ -41,7 +41,7 @@ public class Mediumcore implements ModInitializer {
 	public void onInitialize() {
     		PayloadTypeRegistry.clientboundPlay().register(SyncMediumcoreGameRuleMessage.TYPE, SyncMediumcoreGameRuleMessage.STREAM_CODEC);
     		CommonEvents.registerAll();
-    		ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.COMMON, CONFIG_SPEC);
+    		ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.SYNCED, CONFIG_SPEC);
     		init();
     		FabricIsSoBadAtDataAttach.init();
 	}
