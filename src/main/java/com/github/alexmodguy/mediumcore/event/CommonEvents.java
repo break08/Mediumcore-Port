@@ -82,7 +82,7 @@ public class CommonEvents {
             if (entity instanceof Player player && !player.level().isClientSide()) {
                 if (player.level() instanceof ServerLevel slevel && GameRuleRegistry.isMediumCoreMode(slevel.getGameRules())) {
                     CompoundTag tag = FabricIsSoBadAtDataAttach.getPersisted(player);
-                    double clampedHealth = Mth.clampedLerp(player.getMaxHealth() - Mediumcore.CONFIG.healthDecreasePerDeath.get(), Mediumcore.CONFIG.minimumPlayerHealth.get(), Mediumcore.CONFIG.maxPlayerHealth.get());
+                    double clampedHealth = Math.clamp(player.getMaxHealth() - Mediumcore.CONFIG.healthDecreasePerDeath.get(), Mediumcore.CONFIG.minimumPlayerHealth.get(), Mediumcore.CONFIG.maxPlayerHealth.get());
                     double healthModifiedBy = tag.getDouble(HEALTH_MODIFIER_TAG).orElse(0.0D) + (clampedHealth - player.getMaxHealth());
                     tag.putDouble(HEALTH_MODIFIER_TAG, healthModifiedBy);
                     FabricIsSoBadAtDataAttach.getPersistentData(player).put(FabricIsSoBadAtDataAttach.PERSISTED_NBT_TAG, tag);
@@ -117,6 +117,6 @@ public class CommonEvents {
         attribute.addPermanentModifier(new AttributeModifier(INITIAL_HEALTH_MODIFIER_UUID, Mediumcore.CONFIG.startingPlayerHealth.get() - 20F, AttributeModifier.Operation.ADD_VALUE));
         attribute.removeModifier(HEALTH_MODIFIER_UUID);
         attribute.addPermanentModifier(new AttributeModifier(HEALTH_MODIFIER_UUID, healthModifiedBy, AttributeModifier.Operation.ADD_VALUE));
-        player.setHealth(Mth.clampedLerp(player.getHealth(), 0, player.getMaxHealth()));
+        player.setHealth(Math.clamp(player.getHealth(), 0, player.getMaxHealth()));
     }
 }

@@ -26,7 +26,7 @@ public class FinishedYourMeal {
         if (living instanceof Player player && !player.level().isClientSide() && player.level() instanceof ServerLevel server) {
             if (player.getUseItem().is(MediumcoreTags.RESTORES_MAX_HEALTH) && GameRuleRegistry.isMediumCoreMode(server.getGameRules())) {
                 CompoundTag tag = FabricIsSoBadAtDataAttach.getPersisted(player);
-                double clampedHealth = Mth.clampedLerp(player.getMaxHealth() + Mediumcore.CONFIG.healthIncreasePerHeal.get(), Mediumcore.CONFIG.minimumPlayerHealth.get(), Mediumcore.CONFIG.maxPlayerHealth.get());
+                double clampedHealth = Math.clamp(player.getMaxHealth() + Mediumcore.CONFIG.healthIncreasePerHeal.get(), Mediumcore.CONFIG.minimumPlayerHealth.get(), Mediumcore.CONFIG.maxPlayerHealth.get());
                 double healthModifiedBy = tag.getDouble(HEALTH_MODIFIER_TAG).orElse(0.0D) + (clampedHealth - player.getMaxHealth());
                 tag.putDouble(HEALTH_MODIFIER_TAG, healthModifiedBy);
                 FabricIsSoBadAtDataAttach.getPersistentData(player).put(PERSISTED_NBT_TAG, tag);
