@@ -47,18 +47,11 @@ public class CreateWorldScreenMixin {
         }
     }
 
-    @Inject(
-            method = {"createLevelSettings(Z)Lnet/minecraft/world/level/LevelSettings;"},
-            remap = true,
-            cancellable = true,
-            at = @At(value = "RETURN")
-    )
-    public void mediumcore_createLevelSettings(boolean debug, CallbackInfoReturnable<LevelSettings> cir) {
-        if(mediumcorePort$modifiedCycleButton != null && mediumcorePort$modifiedCycleButton.getValue() == ClientMediumcoreUtil.getMediumcoreGameMode()){
-            CreateWorldScreen self = (CreateWorldScreen) (Object) this;
+    @Inject(method = "onCreate", at = @At("HEAD"))
+    private void mediumcore_onCreate(CallbackInfo ci) {
+        CreateWorldScreen self = (CreateWorldScreen) (Object) this;
+        if (self.getUiState().getGameMode() == ClientMediumcoreUtil.getMediumcoreGameMode()) {
             GameRuleRegistry.setMediumcoreMode(self.getUiState().getGameRules(), true, null);
-            Mediumcore.LOGGER.info("Set mediumcoreMode config by default to true on world creation");
-            cir.setReturnValue(cir.getReturnValue());
         }
     }
 
